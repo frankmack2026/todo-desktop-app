@@ -6,7 +6,9 @@
       "Bash(git add *)",
       "Bash(git commit *)",
       "Bash(git config *)",
-      "Bash(bash .claude/backup.sh \"manual test backup\")"
+      "Bash(bash .claude/backup.sh \"manual test backup\")",
+      "Bash(bash .claude/backup-manage.sh status)",
+      "Bash(bash .claude/backup.sh \"backup: sync settings.local.json changes\")"
     ]
   }
 }
