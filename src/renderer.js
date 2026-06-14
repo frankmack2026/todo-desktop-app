@@ -508,7 +508,7 @@ function bindEvents() {
   // Calendar toggle
   calendarToggle.addEventListener('click', () => {
     const hidden = calendarWidget.classList.toggle('hidden');
-    calendarToggle.innerHTML = hidden ? '📆 展开日历 ▸' : '📆 收起日历 ▾';
+    calendarToggle.textContent = hidden ? '📆 日历 ▸' : '📆 日历 ▾';
     if (!hidden) { initCalendar(); renderCalendar(); }
   });
   calPrev.addEventListener('click', () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
