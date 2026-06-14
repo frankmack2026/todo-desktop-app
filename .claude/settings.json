@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "description": "Auto-backup after every file edit: commit changes to git",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/backup.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
