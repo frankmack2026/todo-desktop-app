@@ -49,6 +49,7 @@ const archiveArrow = $('.archive-arrow');
 const clearDoneBtn = $('#clearDoneBtn');
 const notesInput = $('#notesInput');
 const opacitySlider = $('#opacitySlider');
+const pinOverlay = $('#pinOverlay');
 const btnPin = $('#btnPin');
 const btnMinimize = $('#btnMinimize');
 const btnClose = $('#btnClose');
