@@ -322,11 +322,10 @@ body.pinned .title-bar { position: relative; z-index: 10000; }
   display: flex; align-items: center; gap: 10px;
   padding: 8px 10px; border-radius: var(--radius-sm);
   background: transparent; transition: all var(--duration) var(--ease);
-  position: relative; animation: fadeIn 0.2s var(--ease);
+  position: relative; 
 }
 .task-item:hover { background: var(--bg-gray-50); }
 .task-item.completed { opacity: 0.55; }
-.task-item.removing { animation: slideOut 0.15s var(--ease) forwards; }
 
 /* 优先级左边框 */
 .task-item.priority-urgent { border-left: 3px solid var(--pri-urgent); padding-left: 7px; }
