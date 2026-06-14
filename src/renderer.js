@@ -431,6 +431,37 @@ function renderCalendar() {
 }
 
 // ============================================
+// Title Bar & Opacity
+// ============================================
+function bindTitleBar() {
+  if (btnMinimize) {
+    btnMinimize.addEventListener('click', () => {
+      window.electronAPI?.minimizeWindow();
+    });
+  }
+  if (btnClose) {
+    btnClose.addEventListener('click', () => {
+      window.electronAPI?.closeWindow();
+    });
+  }
+  if (opacitySlider) {
+    opacitySlider.addEventListener('input', () => {
+      const val = parseInt(opacitySlider.value) / 100;
+      window.electronAPI?.setOpacity(val);
+      localStorage.setItem(OPACITY_KEY, opacitySlider.value);
+    });
+  }
+}
+
+function initOpacity() {
+  if (!opacitySlider) return;
+  const saved = localStorage.getItem(OPACITY_KEY);
+  const initial = saved || '100';
+  opacitySlider.value = initial;
+  window.electronAPI?.setOpacity(parseInt(initial) / 100);
+}
+
+// ============================================
 // Events
 // ============================================
 function bindEvents() {
