@@ -364,6 +364,7 @@ function bindTitleBar() {
   btnMinimize?.addEventListener('click', () => window.electronAPI?.minimizeWindow());
   btnClose?.addEventListener('click', () => window.electronAPI?.closeWindow());
   btnPin?.addEventListener('click', () => togglePin());
+  btnTheme?.addEventListener('click', () => toggleTheme());
   opacitySlider?.addEventListener('input', () => {
     applyOpacity(opacitySlider.value);
     localStorage.setItem(OPACITY_KEY, opacitySlider.value);
