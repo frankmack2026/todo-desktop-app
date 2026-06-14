@@ -432,7 +432,7 @@ function renderCalendar() {
 }
 
 // ============================================
-// Title Bar & Opacity
+// Title Bar, Pin & Opacity
 // ============================================
 function bindTitleBar() {
   if (btnMinimize) {
@@ -445,12 +445,26 @@ function bindTitleBar() {
       window.electronAPI?.closeWindow();
     });
   }
+  if (btnPin) {
+    btnPin.addEventListener('click', () => {
+      togglePin();
+    });
+  }
   if (opacitySlider) {
     opacitySlider.addEventListener('input', () => {
-      const val = parseInt(opacitySlider.value) / 100;
-      window.electronAPI?.setOpacity(val);
+      applyOpacity(opacitySlider.value);
       localStorage.setItem(OPACITY_KEY, opacitySlider.value);
     });
+  }
+}
+
+function initPin() {
+  const saved = localStorage.getItem(PIN_KEY);
+  if (saved === 'true') {
+    pinned = true;
+    document.body.classList.add('pinned');
+    btnPin?.classList.add('active');
+    window.electronAPI?.setAlwaysOnTop(true);
   }
 }
 
@@ -459,7 +473,40 @@ function initOpacity() {
   const saved = localStorage.getItem(OPACITY_KEY);
   const initial = saved || '100';
   opacitySlider.value = initial;
-  window.electronAPI?.setOpacity(parseInt(initial) / 100);
+  applyOpacity(initial);
+}
+
+function togglePin() {
+  pinned = !pinned;
+  if (pinned) {
+    document.body.classList.add('pinned');
+    btnPin?.classList.add('active');
+    window.electronAPI?.setAlwaysOnTop(true);
+    // 固定模式：窗口完全不透明，背景独立控制
+    window.electronAPI?.setOpacity(1);
+    applyBgAlpha(opacitySlider ? parseInt(opacitySlider.value) / 100 : 1);
+  } else {
+    document.body.classList.remove('pinned');
+    btnPin?.classList.remove('active');
+    window.electronAPI?.setAlwaysOnTop(false);
+    // 正常模式：窗口整体透明，背景不透明
+    document.documentElement.style.setProperty('--bg-alpha', '1');
+    applyOpacity(opacitySlider ? opacitySlider.value : '100');
+  }
+  localStorage.setItem(PIN_KEY, pinned.toString());
+}
+
+function applyOpacity(sliderValue) {
+  const val = parseInt(sliderValue) / 100;
+  if (pinned) {
+    applyBgAlpha(val);
+  } else {
+    window.electronAPI?.setOpacity(val);
+  }
+}
+
+function applyBgAlpha(alpha) {
+  document.documentElement.style.setProperty('--bg-alpha', String(alpha));
 }
 
 // ============================================
