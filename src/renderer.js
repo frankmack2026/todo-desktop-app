@@ -477,6 +477,15 @@ function bindEvents() {
     if (pinned) { e.preventDefault(); return; }
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addTask(taskInput.value); }
   });
+  // 输入时自动展开更多选项
+  taskInput.addEventListener('input', () => {
+    if (pinned) return;
+    if (taskInput.value.trim() && !optionsOpen) {
+      optionsOpen = true;
+      addOptionsPanel.classList.remove('hidden');
+      addOptionsBtn.classList.add('active');
+    }
+  });
   notesInput.addEventListener('keydown', e => {
     if (pinned) { e.preventDefault(); return; }
     if (e.key === 'Enter' && e.ctrlKey) { e.preventDefault(); addTask(taskInput.value); }
