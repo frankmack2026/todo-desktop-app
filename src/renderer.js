@@ -124,9 +124,20 @@ function toggleTask(id) {
   if (pinned) return;
   const task = tasks.find(t => t.id === id);
   if (!task) return;
+  const wasCompleted = task.completed;
   task.completed = !task.completed;
   saveTasks();
   render();
+  // 标记完成时，删除线从左向右绘出
+  if (!wasCompleted && task.completed) {
+    requestAnimationFrame(() => {
+      const el = document.querySelector(`[data-id="${id}"]`);
+      if (el) {
+        el.classList.add('strikethrough-enter');
+        el.addEventListener('animationend', () => el.classList.remove('strikethrough-enter'), { once: true });
+      }
+    });
+  }
 }
 
 function deleteTask(id) {
