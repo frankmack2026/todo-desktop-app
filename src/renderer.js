@@ -541,6 +541,17 @@ function applyBgAlpha(alpha) {
 // Events
 // ============================================
 function bindEvents() {
+  // 固定模式下全局拦截键盘输入
+  document.addEventListener('keydown', e => {
+    if (!pinned) return;
+    const tag = e.target.tagName;
+    // 阻止所有可编辑元素的键盘输入
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true); // 捕获阶段，优先级最高
+
   // Add task
   addBtn.addEventListener('click', () => { if (!pinned) addTask(taskInput.value); });
   taskInput.addEventListener('keydown', e => {
