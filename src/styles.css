@@ -824,3 +824,278 @@ body {
   color: var(--blue-700);
   font-weight: 700;
 }
+
+/* ========================================
+   Search Bar
+   ======================================== */
+.search-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  background: var(--white);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 0 14px;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-area:focus-within {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.search-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px 0;
+  font-size: 14px;
+  border: none;
+  background: transparent;
+  color: var(--gray-800);
+  outline: none;
+  font-family: inherit;
+}
+
+.search-input::placeholder {
+  color: var(--gray-400);
+}
+
+.btn-search-clear {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gray-200);
+  color: var(--gray-500);
+  cursor: pointer;
+  font-size: 12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.btn-search-clear.visible {
+  display: flex;
+}
+
+.btn-search-clear:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--red-500);
+}
+
+/* ========================================
+   Task Action Buttons
+   ======================================== */
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.task-item:hover .task-actions {
+  opacity: 1;
+}
+
+.btn-task-action {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  color: var(--gray-400);
+}
+
+.btn-task-action:hover {
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+
+.btn-task-action.has-notes {
+  color: var(--blue-500);
+}
+
+.btn-task-action.has-date {
+  color: var(--blue-500);
+}
+
+/* ========================================
+   Inline Edit
+   ======================================== */
+.task-title-wrap {
+  position: relative;
+}
+
+.task-title-display {
+  cursor: text;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border-radius: 4px;
+  transition: background var(--transition);
+}
+
+.task-title-display:hover {
+  background: var(--gray-100);
+}
+
+.task-title-display.editing {
+  display: none;
+}
+
+.task-edit-input {
+  display: none;
+  width: 100%;
+  padding: 4px 8px;
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 500;
+  border: 2px solid var(--blue-500);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--gray-800);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.task-edit-input.active {
+  display: block;
+}
+
+/* ========================================
+   Notes Area
+   ======================================== */
+.task-notes-area {
+  margin-top: 8px;
+  display: none;
+  animation: slideIn 0.15s ease;
+}
+
+.task-notes-area.open {
+  display: block;
+}
+
+.task-notes-textarea {
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  background: var(--gray-50);
+  color: var(--gray-700);
+  outline: none;
+  resize: vertical;
+  transition: all var(--transition);
+  line-height: 1.5;
+}
+
+.task-notes-textarea:focus {
+  border-color: var(--blue-400);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.06);
+}
+
+.task-notes-textarea::placeholder {
+  color: var(--gray-400);
+}
+
+/* ========================================
+   Per-task Date Picker
+   ======================================== */
+.task-date-picker-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.task-date-hidden-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ========================================
+   Archive Section
+   ======================================== */
+.archive-section {
+  margin-top: 24px;
+  border-top: 2px solid var(--gray-200);
+  padding-top: 16px;
+}
+
+.archive-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: inherit;
+}
+
+.archive-toggle:hover {
+  background: var(--gray-100);
+  color: var(--gray-800);
+}
+
+.archive-arrow {
+  display: inline-block;
+  transition: transform var(--transition);
+  font-size: 12px;
+}
+
+.archive-arrow.open {
+  transform: rotate(90deg);
+}
+
+.archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.archive-list.hidden {
+  display: none;
+}
+
+.archive-actions {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.archive-actions.hidden {
+  display: none;
+}
+
+.archive-empty {
+  text-align: center;
+  padding: 20px;
+  color: var(--gray-400);
+  font-size: 13px;
+}
