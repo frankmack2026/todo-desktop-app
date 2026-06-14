@@ -5,11 +5,13 @@
 
 const STORAGE_KEY = 'todo-app-tasks';
 const OPACITY_KEY = 'todo-app-opacity';
+const PIN_KEY = 'todo-app-pinned';
 let tasks = [];
 let currentFilter = 'all';
 let searchQuery = '';
 let archiveOpen = false;
 let editingId = null;
+let pinned = false;
 
 // Calendar state
 let calYear, calMonth;
