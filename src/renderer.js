@@ -490,6 +490,8 @@ function togglePin() {
     // 固定模式：窗口完全不透明，背景独立控制
     window.electronAPI?.setOpacity(1);
     applyBgAlpha(opacitySlider ? parseInt(opacitySlider.value) / 100 : 1);
+    // 禁用所有输入控件
+    lockInputs(true);
   } else {
     document.body.classList.remove('pinned');
     btnPin?.classList.remove('active');
@@ -497,8 +499,25 @@ function togglePin() {
     // 正常模式：窗口整体透明，背景不透明
     document.documentElement.style.setProperty('--bg-alpha', '1');
     applyOpacity(opacitySlider ? opacitySlider.value : '100');
+    // 恢复所有输入控件
+    lockInputs(false);
   }
   localStorage.setItem(PIN_KEY, pinned.toString());
+}
+
+function lockInputs(locked) {
+  // 标题栏输入
+  if (taskInput) taskInput.readOnly = locked;
+  if (notesInput) notesInput.readOnly = locked;
+  if (dueDateInput) dueDateInput.disabled = locked;
+  if (searchInput) searchInput.readOnly = locked;
+  // 所有动态渲染的任务内元素
+  document.querySelectorAll('.task-edit-input, .task-notes-textarea, .task-date-hidden-input')
+    .forEach(el => { el.readOnly = locked; el.disabled = locked; });
+  document.querySelectorAll('.task-checkbox')
+    .forEach(el => { el.disabled = locked; });
+  document.querySelectorAll('.btn-task-action, .btn-add-icon, .btn-option-clear, .btn-search-clear, .btn-calendar-toggle, .btn-clear-done, .cal-nav, .archive-toggle, .filter-tab, .priority-dot')
+    .forEach(el => { if (locked) el.setAttribute('disabled', ''); else el.removeAttribute('disabled'); });
 }
 
 function applyOpacity(sliderValue) {
