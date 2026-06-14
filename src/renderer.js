@@ -93,8 +93,10 @@ function addTask(title) {
   if (pinned) return;
   const t = title.trim();
   if (!t) return;
+  const newId = generateId();
+  lastAddedId = newId;
   tasks.unshift({
-    id: generateId(), title: t, completed: false,
+    id: newId, title: t, completed: false,
     createdAt: new Date().toISOString(),
     dueDate: dueDateInput.value || null,
     priority: selectedPriority,
@@ -108,6 +110,14 @@ function addTask(title) {
   updatePriorityUI();
   render();
   taskInput.focus();
+  // 新待办项从上方滑入
+  requestAnimationFrame(() => {
+    const el = document.querySelector(`[data-id="${newId}"]`);
+    if (el) {
+      el.classList.add('entering');
+      el.addEventListener('animationend', () => el.classList.remove('entering'), { once: true });
+    }
+  });
 }
 
 function toggleTask(id) {
