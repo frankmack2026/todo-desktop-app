@@ -419,9 +419,9 @@ body.pinned .title-bar { position: relative; z-index: 10000; }
 .task-notes-area { margin-top: 4px; display: none; animation: fadeIn 0.12s var(--ease); }
 .task-notes-area.open { display: block; }
 
-/* 大窗口自动展示备注 */
-body.spacious .task-notes-area { display: block; }
-body.spacious .task-notes-textarea {
+/* 大窗口自动展示有内容的备注 */
+body.spacious .task-item.has-notes-content .task-notes-area { display: block; }
+body.spacious .task-item.has-notes-content .task-notes-textarea {
   background: transparent; border: none; padding: 2px 0;
   color: var(--gray-400); font-size: 11px; min-height: auto; resize: none;
   pointer-events: none;
