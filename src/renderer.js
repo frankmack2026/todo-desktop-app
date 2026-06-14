@@ -141,6 +141,7 @@ function clearCompleted() {
 // Edit Task
 // ============================================
 function startEdit(id) {
+  if (pinned) return;
   if (editingId === id) return;
   // Cancel any existing edit
   if (editingId) cancelEdit(editingId);
