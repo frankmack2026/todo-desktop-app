@@ -640,6 +640,7 @@ function handleTaskClick(e) {
 }
 
 function handleTaskDblClick(e) {
+  if (pinned) return;
   const id = getTaskIdFromEvent(e);
   if (!id) return;
   // Only start edit on double-clicking title area
