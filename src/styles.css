@@ -109,10 +109,10 @@ body {
   justify-content: space-between;
   height: var(--titlebar-h);
   padding: 0 10px 0 14px;
-  background: rgba(255,255,255, calc(var(--bg-alpha) * 0.92));
+  background: var(--titlebar-bg);
   backdrop-filter: blur(24px) saturate(1.4);
   -webkit-backdrop-filter: blur(24px) saturate(1.4);
-  border-bottom: 1px solid rgba(0,0,0,0.05);
+  border-bottom: 1px solid var(--titlebar-border);
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   flex-shrink: 0;
 }
