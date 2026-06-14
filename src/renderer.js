@@ -45,6 +45,9 @@ const archiveActions = $('#archiveActions');
 const archiveArrow = $('.archive-arrow');
 const clearDoneBtn = $('#clearDoneBtn');
 const notesInput = $('#notesInput');
+const opacitySlider = $('#opacitySlider');
+const btnMinimize = $('#btnMinimize');
+const btnClose = $('#btnClose');
 
 let selectedPriority = 'important';
 let searchTimer = null;
