@@ -124,6 +124,7 @@ function toggleTask(id) {
 }
 
 function deleteTask(id) {
+  if (pinned) return;
   tasks = tasks.filter(t => t.id !== id);
   saveTasks();
   render();
