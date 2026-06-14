@@ -650,6 +650,7 @@ function handleTaskDblClick(e) {
 }
 
 function handleTaskChange(e) {
+  if (pinned) return;
   if (e.target.classList.contains('task-date-hidden-input')) {
     const id = getTaskIdFromEvent(e);
     if (id) setTaskDueDate(id, e.target.value);
