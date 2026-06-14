@@ -70,6 +70,8 @@
   --gray-600: #D4D4D8;
   --gray-700: #E4E4E7;
   --gray-800: #F4F4F5;
+  --titlebar-bg: rgba(30,30,35, calc(var(--bg-alpha) * 0.94));
+  --titlebar-border: rgba(255,255,255,0.06);
 }
 
 /* ── 全局颜色过渡 (主题切换) ──────────────── */
