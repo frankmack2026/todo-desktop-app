@@ -1,11 +1,15 @@
 /* ============================================
    待办事项 — 现代简约桌面风格
    白色背景 · 蓝色主调 · 圆角 · 柔和阴影
+   支持固定模式 + 背景独立透明度
    ============================================ */
 
 /* ── CSS 变量 ──────────────────────────────── */
 
 :root {
+  /* 背景透明度 (固定模式下独立控制) */
+  --bg-alpha: 1;
+
   /* 主色调 — 蓝色系 */
   --blue-50:  #EFF6FF;
   --blue-100: #DBEAFE;
@@ -16,7 +20,7 @@
   --blue-600: #2563EB;
   --blue-700: #1D4ED8;
 
-  /* 中性色 */
+  /* 中性色 — 原始值 (边框/文字) */
   --white:    #FFFFFF;
   --gray-50:  #F8FAFC;
   --gray-100: #F1F5F9;
@@ -27,6 +31,14 @@
   --gray-600: #475569;
   --gray-700: #334155;
   --gray-800: #1E293B;
+
+  /* 中性色 — 背景专用 (受 bg-alpha 控制) */
+  --bg-white:   rgba(255, 255, 255, var(--bg-alpha));
+  --bg-gray-50: rgba(248, 250, 252, var(--bg-alpha));
+  --bg-gray-100: rgba(241, 245, 249, var(--bg-alpha));
+  --bg-gray-200: rgba(226, 232, 240, var(--bg-alpha));
+  --bg-blue-50: rgba(239, 246, 255, var(--bg-alpha));
+  --bg-blue-100: rgba(219, 234, 254, var(--bg-alpha));
 
   /* 语义色 */
   --red-400:   #F87171;
@@ -97,8 +109,8 @@ body {
   align-items: center;
   justify-content: space-between;
   height: var(--titlebar-h);
-  padding: 0 10px 0 14px;
-  background: rgba(255, 255, 255, 0.95);
+  padding: 0 8px 0 14px;
+  background: rgba(255, 255, 255, calc(var(--bg-alpha) * 0.95));
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--gray-100);
@@ -139,7 +151,7 @@ body {
 .title-bar-controls {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   -webkit-app-region: no-drag;
 }
 
@@ -148,20 +160,26 @@ body {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 0 6px;
-  margin-right: 4px;
+  padding: 0 5px;
+  margin-right: 2px;
 }
 
 .opacity-icon {
   font-size: 13px;
   color: var(--gray-400);
   flex-shrink: 0;
+  transition: color var(--duration) var(--ease);
+}
+
+/* 固定模式下透明度图标变色 */
+body.pinned .opacity-icon {
+  color: var(--blue-500);
 }
 
 .opacity-slider {
   -webkit-appearance: none;
   appearance: none;
-  width: 52px;
+  width: 48px;
   height: 4px;
   border-radius: 2px;
   background: var(--gray-200);
@@ -204,13 +222,28 @@ body {
 }
 
 .win-btn:hover {
-  background: var(--gray-100);
+  background: var(--bg-gray-100);
   color: var(--gray-600);
 }
 
 .win-btn-close:hover {
   background: #FEE2E2;
   color: #EF4444;
+}
+
+/* 固定按钮 */
+.win-btn-pin {
+  font-size: 13px;
+}
+
+.win-btn-pin.active {
+  background: var(--blue-100);
+  color: var(--blue-600);
+}
+
+.win-btn-pin.active:hover {
+  background: var(--blue-200);
+  color: var(--blue-700);
 }
 
 /* ── App Container ─────────────────────────── */
@@ -220,7 +253,7 @@ body {
   flex-direction: column;
   height: calc(100vh - var(--titlebar-h));
   padding: 14px 16px 12px;
-  background: var(--white);
+  background: var(--bg-white);
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   overflow-y: auto;
   overflow-x: hidden;
@@ -251,7 +284,7 @@ body {
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
-  background: var(--gray-50);
+  background: var(--bg-gray-50);
   border: 1.5px solid var(--gray-100);
   border-radius: var(--radius-md);
   padding: 0 12px;
@@ -260,7 +293,7 @@ body {
 
 .search-area:focus-within {
   border-color: var(--blue-300);
-  background: var(--white);
+  background: var(--bg-white);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.08);
 }
 
@@ -314,7 +347,7 @@ body {
 
 .add-task-area {
   margin-bottom: 12px;
-  background: var(--white);
+  background: var(--bg-white);
   border: 1.5px solid var(--gray-100);
   border-radius: var(--radius-lg);
   padding: 12px;
@@ -400,7 +433,7 @@ body {
   font-size: 12px;
   border: 1px solid var(--gray-200);
   border-radius: var(--radius-xs);
-  background: var(--gray-50);
+  background: var(--bg-gray-50);
   color: var(--gray-600);
   outline: none;
   cursor: pointer;
@@ -410,12 +443,12 @@ body {
 
 .date-input:focus {
   border-color: var(--blue-400);
-  background: var(--white);
+  background: var(--bg-white);
 }
 
 .date-input:valid {
   border-color: var(--blue-300);
-  background: var(--blue-50);
+  background: var(--bg-blue-50);
   color: var(--blue-700);
 }
 
@@ -453,7 +486,7 @@ body {
   height: 22px;
   border-radius: 50%;
   border: 2px solid var(--gray-200);
-  background: var(--white);
+  background: var(--bg-white);
   cursor: pointer;
   transition: all var(--duration) var(--ease);
   position: relative;
@@ -498,7 +531,7 @@ body {
 }
 
 .priority-dot.priority-none {
-  background: var(--gray-100);
+  background: var(--bg-gray-100);
   border-color: var(--gray-200);
 }
 .priority-dot.priority-none.active {
@@ -516,7 +549,7 @@ body {
   font-family: inherit;
   border: 1px solid var(--gray-100);
   border-radius: var(--radius-sm);
-  background: var(--gray-50);
+  background: var(--bg-gray-50);
   color: var(--gray-600);
   outline: none;
   resize: none;
@@ -526,7 +559,7 @@ body {
 
 .add-notes-input:focus {
   border-color: var(--blue-200);
-  background: var(--white);
+  background: var(--bg-white);
 }
 
 .add-notes-input::placeholder {
@@ -540,7 +573,7 @@ body {
   gap: 4px;
   margin-bottom: 8px;
   padding: 3px;
-  background: var(--gray-100);
+  background: var(--bg-gray-100);
   border-radius: var(--radius-md);
 }
 
@@ -563,7 +596,7 @@ body {
 }
 
 .filter-tab.active {
-  background: var(--white);
+  background: var(--bg-white);
   color: var(--blue-600);
   box-shadow: var(--shadow-xs);
 }
@@ -583,7 +616,7 @@ body {
 }
 
 .filter-tab.active .count {
-  background: var(--blue-100);
+  background: var(--bg-blue-100);
   color: var(--blue-600);
 }
 
@@ -610,7 +643,7 @@ body {
 }
 
 .calendar-widget {
-  background: var(--white);
+  background: var(--bg-white);
   border: 1px solid var(--gray-100);
   border-radius: var(--radius-lg);
   padding: 12px;
@@ -641,7 +674,7 @@ body {
   height: 26px;
   border: none;
   border-radius: 50%;
-  background: var(--gray-100);
+  background: var(--bg-gray-100);
   color: var(--gray-500);
   cursor: pointer;
   font-size: 11px;
@@ -652,7 +685,7 @@ body {
 }
 
 .cal-nav:hover {
-  background: var(--blue-100);
+  background: var(--bg-blue-100);
   color: var(--blue-600);
 }
 
@@ -685,7 +718,7 @@ body {
 }
 
 .cal-day:hover {
-  background: var(--blue-50);
+  background: var(--bg-blue-50);
   color: var(--blue-600);
 }
 
@@ -704,7 +737,7 @@ body {
 }
 
 .cal-day.selected {
-  background: var(--blue-100);
+  background: var(--bg-blue-100);
   color: var(--blue-700);
   font-weight: 700;
 }
@@ -740,7 +773,7 @@ body {
   align-items: flex-start;
   gap: 10px;
   padding: 10px 12px;
-  background: var(--white);
+  background: var(--bg-white);
   border-radius: var(--radius-md);
   border: 1px solid var(--gray-100);
   transition: all var(--duration) var(--ease);
@@ -755,7 +788,7 @@ body {
 }
 
 .task-item.completed {
-  background: var(--gray-50);
+  background: var(--bg-gray-50);
   border-color: var(--gray-100);
   opacity: 0.7;
 }
@@ -798,7 +831,7 @@ body {
   border-radius: 50%;
   cursor: pointer;
   flex-shrink: 0;
-  background: var(--white);
+  background: var(--bg-white);
   transition: all var(--duration) var(--ease);
   position: relative;
 }
@@ -845,7 +878,7 @@ body {
 }
 
 .task-title-display:hover {
-  background: var(--gray-50);
+  background: var(--bg-gray-50);
 }
 
 .task-item.completed .task-title-display {
@@ -868,7 +901,7 @@ body {
   font-weight: 500;
   border: 2px solid var(--blue-400);
   border-radius: 6px;
-  background: var(--white);
+  background: var(--bg-white);
   color: var(--gray-800);
   outline: none;
 }
@@ -925,7 +958,7 @@ body {
 }
 
 .task-date-badge.normal {
-  background: var(--gray-100);
+  background: var(--bg-gray-100);
   color: var(--gray-500);
 }
 
@@ -960,7 +993,7 @@ body {
 }
 
 .btn-task-action:hover {
-  background: var(--gray-100);
+  background: var(--bg-gray-100);
   color: var(--gray-700);
 }
 
@@ -992,7 +1025,7 @@ body {
   font-family: inherit;
   border: 1px solid var(--gray-200);
   border-radius: var(--radius-sm);
-  background: var(--gray-50);
+  background: var(--bg-gray-50);
   color: var(--gray-600);
   outline: none;
   resize: vertical;
@@ -1002,7 +1035,7 @@ body {
 
 .task-notes-textarea:focus {
   border-color: var(--blue-200);
-  background: var(--white);
+  background: var(--bg-white);
 }
 
 /* ── 日期隐藏输入 ──────────────────────────── */
@@ -1062,7 +1095,7 @@ body {
   gap: 6px;
   width: 100%;
   padding: 8px 12px;
-  background: var(--gray-50);
+  background: var(--bg-gray-50);
   border: 1px solid var(--gray-100);
   border-radius: var(--radius-md);
   font-size: 12px;
@@ -1074,7 +1107,7 @@ body {
 }
 
 .archive-toggle:hover {
-  background: var(--gray-100);
+  background: var(--bg-gray-100);
   color: var(--gray-700);
 }
 
@@ -1149,6 +1182,78 @@ body {
 .status-bar strong {
   color: var(--gray-600);
   font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════
+   固定到桌面模式 (pinned)
+   ══════════════════════════════════════════════ */
+
+/* 固定模式下禁用所有交互元素 */
+body.pinned .search-input,
+body.pinned .task-input,
+body.pinned .date-input,
+body.pinned .add-notes-input,
+body.pinned .task-notes-textarea,
+body.pinned .task-edit-input {
+  pointer-events: none;
+}
+
+body.pinned .btn-add-icon,
+body.pinned .btn-option-clear,
+body.pinned .priority-dot,
+body.pinned .task-checkbox,
+body.pinned .btn-task-action,
+body.pinned .btn-search-clear,
+body.pinned .btn-calendar-toggle,
+body.pinned .cal-nav,
+body.pinned .cal-day,
+body.pinned .archive-toggle,
+body.pinned .btn-clear-done,
+body.pinned .filter-tab,
+body.pinned .task-date-badge-wrap {
+  pointer-events: none;
+}
+
+/* 固定模式下隐藏操作按钮 */
+body.pinned .task-actions {
+  display: none !important;
+}
+
+body.pinned .btn-option-clear {
+  display: none !important;
+}
+
+body.pinned .btn-search-clear {
+  display: none !important;
+}
+
+/* 固定模式下光标变为默认 */
+body.pinned {
+  cursor: default;
+}
+
+body.pinned .task-title-display {
+  cursor: default;
+}
+
+body.pinned .task-title-display:hover {
+  background: transparent;
+}
+
+/* 固定模式提示 — 标题栏文字微调 */
+body.pinned .title-bar-text::after {
+  content: ' · 已固定';
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--blue-500);
+  margin-left: 4px;
+}
+
+/* 固定模式下减少 hover 动效 */
+body.pinned .task-item:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--gray-100);
 }
 
 /* ── 动画 ──────────────────────────────────── */
