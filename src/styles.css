@@ -525,6 +525,21 @@ body.pinned .title-bar-text::after {
 }
 
 /* ═══════════════════════════════════════════
+   按钮按压缩放效果
+   ═══════════════════════════════════════════ */
+.win-btn:active,
+.add-trigger:active,
+.add-options-btn:active,
+.filter-pill:active,
+.btn-task-action:active,
+.btn-clear-done:active,
+.search-clear:active,
+.priority-dot:active {
+  transform: scale(0.9);
+  transition: transform 0.08s var(--ease);
+}
+
+/* ═══════════════════════════════════════════
    动画
    ═══════════════════════════════════════════ */
 
