@@ -616,6 +616,7 @@ function getTaskIdFromEvent(e) {
 }
 
 function handleTaskClick(e) {
+  if (pinned) return;
   const id = getTaskIdFromEvent(e);
   if (!id) return;
 
