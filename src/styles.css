@@ -1279,6 +1279,11 @@ body.pinned .title-bar-text::after {
   margin-left: 4px;
 }
 
+/* 固定模式下禁止窗口拖动 */
+body.pinned .title-bar-drag {
+  -webkit-app-region: no-drag;
+}
+
 /* 固定模式下减少 hover 动效 */
 body.pinned .task-item:hover {
   transform: none;
