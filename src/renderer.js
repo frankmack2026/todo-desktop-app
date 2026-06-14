@@ -142,6 +142,20 @@ function toggleTask(id) {
 
 function deleteTask(id) {
   if (pinned) return;
+  // 先播放滑出动画，再移除
+  const el = document.querySelector(`[data-id="${id}"]`);
+  if (el && !el.classList.contains('removing')) {
+    removingIds.add(id);
+    el.classList.add('removing');
+    el.addEventListener('animationend', () => {
+      removingIds.delete(id);
+      tasks = tasks.filter(t => t.id !== id);
+      saveTasks();
+      render();
+    }, { once: true });
+    return;
+  }
+  // 后备：直接删除 (元素不在 DOM 中时)
   tasks = tasks.filter(t => t.id !== id);
   saveTasks();
   render();
