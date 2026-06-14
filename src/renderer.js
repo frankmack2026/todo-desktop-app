@@ -658,6 +658,7 @@ function handleTaskChange(e) {
 }
 
 function handleTaskKeydown(e) {
+  if (pinned) { e.preventDefault(); return; }
   if (e.target.classList.contains('task-edit-input')) {
     const id = getTaskIdFromEvent(e);
     if (!id) return;
