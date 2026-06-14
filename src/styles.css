@@ -254,9 +254,12 @@ body.pinned .opacity-icon {
   height: calc(100vh - var(--titlebar-h));
   padding: 14px 16px 12px;
   background: var(--bg-white);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   overflow-y: auto;
   overflow-x: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
 }
 
 /* 自定义滚动条 */
