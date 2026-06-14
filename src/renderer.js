@@ -680,6 +680,7 @@ function handleTaskKeydown(e) {
 }
 
 function handleTaskBlur(e) {
+  if (pinned) return;
   if (e.target.classList.contains('task-edit-input')) {
     const id = getTaskIdFromEvent(e);
     if (id && editingId === id) {
