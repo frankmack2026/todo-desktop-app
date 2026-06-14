@@ -508,6 +508,8 @@ function getTaskId(e) { return e.target.closest('.task-item')?.dataset.id || nul
 function handleTaskClick(e) {
   if (pinned) return;
   const id = getTaskId(e); if (!id) return;
+  // 正在移除中的项目忽略所有点击
+  if (removingIds.has(id)) return;
   if (e.target.classList.contains('task-checkbox')) { toggleTask(id); return; }
   if (e.target.closest('[data-action="delete"]')) { deleteTask(id); return; }
   if (e.target.closest('[data-action="notes"]')) { toggleNotes(id); return; }
