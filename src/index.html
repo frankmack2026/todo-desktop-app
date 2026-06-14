@@ -28,6 +28,37 @@
       <button id="addBtn" class="btn btn-add">添加</button>
     </div>
 
+    <!-- 任务选项：日期 + 优先级 -->
+    <div class="task-options">
+      <div class="option-group">
+        <label class="option-label">📅</label>
+        <input type="date" id="dueDateInput" class="date-input" title="截止日期（可选）" />
+        <button id="clearDateBtn" class="btn-option-clear" title="清除日期">✕</button>
+      </div>
+      <div class="option-group priority-group">
+        <label class="option-label">🏷</label>
+        <button class="priority-btn priority-urgent" data-priority="urgent" title="紧急">🔴 紧急</button>
+        <button class="priority-btn priority-important active" data-priority="important" title="重要">🟠 重要</button>
+        <button class="priority-btn priority-normal" data-priority="normal" title="普通">🔵 普通</button>
+        <button class="priority-btn priority-none" data-priority="none" title="无">⚪ 无</button>
+      </div>
+    </div>
+
+    <!-- 日历 Widget -->
+    <div class="calendar-toggle-row">
+      <button id="calendarToggle" class="btn-calendar-toggle">📆 展开日历 ▸</button>
+    </div>
+    <div class="calendar-widget hidden" id="calendarWidget">
+      <div class="calendar-header">
+        <button id="calPrev" class="cal-nav">◀</button>
+        <span id="calTitle" class="cal-title">2026年6月</span>
+        <button id="calNext" class="cal-nav">▶</button>
+      </div>
+      <div class="calendar-grid" id="calendarGrid">
+        <!-- 动态渲染 -->
+      </div>
+    </div>
+
     <!-- 筛选 Tab -->
     <div class="filter-tabs">
       <button class="filter-tab active" data-filter="all">
@@ -48,9 +79,11 @@
 
     <!-- 空状态 -->
     <div class="empty-state" id="emptyState">
-      <div class="empty-icon">📝</div>
+      <div class="empty-icon-wrap">
+        <span class="empty-icon">📝</span>
+      </div>
       <p class="empty-text">还没有任务</p>
-      <p class="empty-hint">在上方输入框中添加你的第一个任务吧</p>
+      <p class="empty-hint">在上方输入框输入内容，按回车或点击添加</p>
     </div>
 
     <!-- 底部状态栏 -->
