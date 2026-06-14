@@ -86,10 +86,11 @@ function addTask(title) {
     createdAt: new Date().toISOString(),
     dueDate: dueDateInput.value || null,
     priority: selectedPriority,
-    notes: '',
+    notes: notesInput.value.trim(),
   });
   saveTasks();
   taskInput.value = '';
+  notesInput.value = '';
   dueDateInput.value = '';
   selectedPriority = 'important';
   updatePriorityUI();
