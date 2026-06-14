@@ -386,6 +386,40 @@ function initOpacity() {
   applyOpacity(saved);
 }
 
+// ═══════════════════════════════════════════
+// Theme
+// ═══════════════════════════════════════════
+function initTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved) {
+    applyTheme(saved);
+  } else {
+    // 默认跟随系统主题
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(prefersDark ? 'dark' : 'light');
+  }
+  // 监听系统主题变化
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    if (!localStorage.getItem(THEME_KEY)) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = current === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  localStorage.setItem(THEME_KEY, next);
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  if (btnTheme) {
+    btnTheme.textContent = theme === 'dark' ? '☀️' : '🌓';
+  }
+}
+
 function togglePin() {
   pinned = !pinned;
   if (pinned) {
