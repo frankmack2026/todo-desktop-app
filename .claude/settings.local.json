@@ -25,7 +25,8 @@
       "Bash(netstat -ano)",
       "Bash(taskkill //PID 5176 //F)",
       "Bash(bash .claude/backup.sh \"实现了添加、完成、删除待办功能\")",
-      "Bash(git log *)"
+      "Bash(git log *)",
+      "Bash(npx electron *)"
     ]
   }
 }

@@ -38,6 +38,7 @@ const calPrev = $('#calPrev');
 const calNext = $('#calNext');
 const searchInput = $('#searchInput');
 const clearSearchBtn = $('#clearSearchBtn');
+const archiveSection = $('#archiveSection');
 const archiveToggle = $('#archiveToggle');
 const archiveList = $('#archiveList');
 const archiveCount = $('#archiveCount');
