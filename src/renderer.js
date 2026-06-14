@@ -365,9 +365,8 @@ function lockInputs(locked) {
 }
 
 function applyOpacity(sliderValue) {
-  const val = parseInt(sliderValue) / 100;
-  if (pinned) applyBgAlpha(val);
-  else window.electronAPI?.setOpacity(val);
+  // 统一使用 CSS 背景透明度，文字始终保持不透明
+  applyBgAlpha(parseInt(sliderValue) / 100);
 }
 
 function applyBgAlpha(alpha) { document.documentElement.style.setProperty('--bg-alpha', String(alpha)); }
