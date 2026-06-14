@@ -29,6 +29,8 @@
   --bg-gray-100: rgba(241,245,249, var(--bg-alpha));
   --bg-blue-50: rgba(239,246,255, var(--bg-alpha));
   --bg-blue-100: rgba(219,234,254, var(--bg-alpha));
+  --titlebar-bg: rgba(255,255,255, calc(var(--bg-alpha) * 0.92));
+  --titlebar-border: rgba(0,0,0,0.05);
   --red-400:   #F87171;
   --red-500:   #EF4444;
   --green-400: #4ADE80;
