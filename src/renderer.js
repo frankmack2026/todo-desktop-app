@@ -61,6 +61,7 @@ let searchTimer = null;
 // ============================================
 function init() {
   loadTasks();
+  initPin();
   initOpacity();
   initCalendar();
   bindTitleBar();
