@@ -62,6 +62,14 @@ ipcMain.handle('window:getOpacity', () => {
   return mainWindow ? mainWindow.getOpacity() : 1;
 });
 
+ipcMain.handle('window:setAlwaysOnTop', (_event, flag) => {
+  if (mainWindow) mainWindow.setAlwaysOnTop(flag);
+});
+
+ipcMain.handle('window:isAlwaysOnTop', () => {
+  return mainWindow ? mainWindow.isAlwaysOnTop() : false;
+});
+
 // ── App 生命周期 ──────────────────────────────
 
 app.whenReady().then(createWindow);
