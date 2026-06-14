@@ -6,12 +6,15 @@
 const STORAGE_KEY = 'todo-app-tasks';
 const OPACITY_KEY = 'todo-app-opacity';
 const PIN_KEY = 'todo-app-pinned';
+const THEME_KEY = 'todo-app-theme';
 let tasks = [];
 let currentFilter = 'all';
 let searchQuery = '';
 let editingId = null;
 let pinned = false;
 let optionsOpen = false;
+let lastAddedId = null;
+let removingIds = new Set();
 
 // ── DOM refs ─────────────────────────────────
 const $ = (sel) => document.querySelector(sel);
