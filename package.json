@@ -4,12 +4,9 @@
   "description": "电脑端待办事项应用",
   "main": "main.js",
   "scripts": {
-    "start": "electron .",
-    "dev": "electron . --dev"
+    "start": "node main.js",
+    "dev": "node main.js --dev"
   },
   "author": "",
-  "license": "MIT",
-  "devDependencies": {
-    "electron": "^34.0.0"
-  }
+  "license": "MIT"
 }

@@ -12,7 +12,10 @@
       "Bash(bash .claude/backup-manage.sh list)",
       "Bash(bash .claude/backup.sh \"📌 第一个正式版本\")",
       "Bash(git tag *)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "Bash(tasklist)",
+      "Bash(ELECTRON_MIRROR=\"https://npmmirror.com/mirrors/electron/\" npm install)",
+      "Bash(node node_modules/electron/install.js)"
     ]
   }
 }
