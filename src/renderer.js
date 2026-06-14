@@ -111,6 +111,7 @@ function addTask(title) {
 }
 
 function toggleTask(id) {
+  if (pinned) return;
   const task = tasks.find(t => t.id === id);
   if (!task) return;
   task.completed = !task.completed;
