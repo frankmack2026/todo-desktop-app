@@ -57,7 +57,9 @@ let searchTimer = null;
 // ============================================
 function init() {
   loadTasks();
+  initOpacity();
   initCalendar();
+  bindTitleBar();
   bindEvents();
   render();
 }
