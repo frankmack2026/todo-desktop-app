@@ -4,6 +4,7 @@
    ============================================ */
 
 const STORAGE_KEY = 'todo-app-tasks';
+const OPACITY_KEY = 'todo-app-opacity';
 let tasks = [];
 let currentFilter = 'all';
 let searchQuery = '';
