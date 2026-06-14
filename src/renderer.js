@@ -295,6 +295,9 @@ function render() {
 
   updateCounts();
   renderCalendar();
+
+  // 固定模式下，每次渲染后重新锁定动态生成的元素
+  if (pinned) lockInputs(true);
 }
 
 function renderTaskItem(task) {
