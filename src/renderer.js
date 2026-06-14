@@ -263,24 +263,20 @@ function render() {
   archiveCount.textContent = completedTasks.length;
 
   if (completedTasks.length > 0) {
-    archiveToggle.style.display = 'flex';
+    archiveSection.style.display = 'block';
     if (archiveOpen) {
       archiveList.classList.remove('hidden');
       archiveActions.classList.remove('hidden');
       archiveArrow.classList.add('open');
-      archiveToggle.innerHTML = archiveToggle.innerHTML.replace('▸', '▾');
       archiveList.innerHTML = completedTasks.map(task => renderTaskItem(task)).join('');
     } else {
       archiveList.classList.add('hidden');
       archiveActions.classList.add('hidden');
       archiveArrow.classList.remove('open');
-      archiveToggle.innerHTML = archiveToggle.innerHTML.replace('▾', '▸');
       archiveList.innerHTML = '';
     }
-    // Update toggle text
-    archiveToggle.innerHTML = `<span class="archive-arrow ${archiveOpen ? 'open' : ''}">${archiveOpen ? '▾' : '▸'}</span> ✅ 已完成 (<span id="archiveCount">${completedTasks.length}</span>)`;
   } else {
-    archiveToggle.style.display = 'none';
+    archiveSection.style.display = 'none';
     archiveList.classList.add('hidden');
     archiveActions.classList.add('hidden');
     archiveList.innerHTML = '';
