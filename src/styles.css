@@ -1195,7 +1195,30 @@ body.pinned .opacity-icon {
    固定到桌面模式 (pinned)
    ══════════════════════════════════════════════ */
 
-/* 固定模式下禁用所有交互元素 */
+/* 透明遮罩 — 覆盖内容区，拦截所有鼠标事件 */
+.pin-overlay {
+  display: none;
+  position: fixed;
+  top: var(--titlebar-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: transparent;
+  cursor: default;
+}
+
+body.pinned .pin-overlay {
+  display: block;
+}
+
+/* 标题栏控件保持在遮罩上方 */
+body.pinned .title-bar {
+  position: relative;
+  z-index: 10000;
+}
+
+/* 固定模式下禁用所有交互元素 (CSS 兜底) */
 body.pinned .search-input,
 body.pinned .task-input,
 body.pinned .date-input,
