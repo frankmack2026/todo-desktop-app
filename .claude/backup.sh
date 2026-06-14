@@ -8,8 +8,8 @@ set -e
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$PROJECT_DIR"
 
-# Check if git is initialized
-if [ ! -d ".git" ]; then
+# Check if git is initialized (worktree: .git is a file, regular repo: .git is a dir)
+if [ ! -d ".git" ] && [ ! -f ".git" ]; then
   echo "[backup] No git repo found, skipping."
   exit 0
 fi
