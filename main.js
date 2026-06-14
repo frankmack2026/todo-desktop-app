@@ -1,88 +1,53 @@
 /* ============================================
-   待办事项桌面应用 — 启动入口
-   本地 HTTP 服务器 + 自动打开浏览器
+   待办事项桌面应用 — Electron 主进程
    ============================================ */
 
-const http = require('http');
-const fs = require('fs');
+const { app, BrowserWindow } = require('electron');
 const path = require('path');
-const { exec } = require('child_process');
 
-const PORT = 3000;
-const HOST = '127.0.0.1';
+let mainWindow = null;
 
-// MIME 类型映射
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'application/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.png': 'image/png',
-  '.ico': 'image/x-icon',
-};
+function createWindow() {
+  mainWindow = new BrowserWindow({
+    width: 1000,
+    height: 680,
+    minWidth: 600,
+    minHeight: 450,
+    title: '📋 待办事项',
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+    autoHideMenuBar: true,
+    show: false,
+  });
 
-function serveFile(res, filePath) {
-  const ext = path.extname(filePath);
-  const mime = MIME[ext] || 'application/octet-stream';
+  mainWindow.loadFile(path.join(__dirname, 'src', 'index.html'));
 
-  fs.readFile(filePath, (err, data) => {
-    if (err) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('404 Not Found');
-      return;
-    }
-    res.writeHead(200, { 'Content-Type': mime });
-    res.end(data);
+  // 窗口准备好后再显示，避免白屏闪烁
+  mainWindow.once('ready-to-show', () => {
+    mainWindow.show();
+  });
+
+  // 开发模式
+  if (process.argv.includes('--dev')) {
+    mainWindow.webContents.openDevTools();
+  }
+
+  mainWindow.on('closed', () => {
+    mainWindow = null;
   });
 }
 
-const server = http.createServer((req, res) => {
-  // 安全：只允许 GET 请求，防止路径穿越
-  if (req.method !== 'GET') {
-    res.writeHead(405);
-    res.end('Method Not Allowed');
-    return;
-  }
+app.whenReady().then(createWindow);
 
-  // 解析 URL，去除 query string
-  let urlPath = req.url.split('?')[0];
-
-  // 默认首页
-  if (urlPath === '/' || urlPath === '') {
-    urlPath = '/index.html';
-  }
-
-  // 安全的路径拼接（防止 ../ 穿越）
-  const safePath = path.normalize(urlPath).replace(/^(\.\.(\/|\\|$))+/, '');
-  const filePath = path.join(__dirname, 'src', safePath);
-
-  serveFile(res, filePath);
+app.on('window-all-closed', () => {
+  app.quit();
 });
 
-server.listen(PORT, HOST, () => {
-  const url = `http://${HOST}:${PORT}`;
-  console.log('');
-  console.log('  ╔══════════════════════════════════╗');
-  console.log('  ║    📋  待办事项应用已启动        ║');
-  console.log(`  ║    地址: ${url}            ║`);
-  console.log('  ║    按 Ctrl+C 停止               ║');
-  console.log('  ╚══════════════════════════════════╝');
-  console.log('');
-
-  // 自动打开浏览器
-  const platform = process.platform;
-  let openCmd;
-  if (platform === 'win32') {
-    openCmd = `start "" "${url}"`;
-  } else if (platform === 'darwin') {
-    openCmd = `open "${url}"`;
-  } else {
-    openCmd = `xdg-open "${url}"`;
+app.on('activate', () => {
+  if (BrowserWindow.getAllWindows().length === 0) {
+    createWindow();
   }
-
-  exec(openCmd, (err) => {
-    if (err) {
-      console.log(`  ⚠️  无法自动打开浏览器，请手动访问: ${url}`);
-    }
-  });
 });
