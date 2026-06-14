@@ -6,7 +6,9 @@
 const STORAGE_KEY = 'todo-app-tasks';
 const OPACITY_KEY = 'todo-app-opacity';
 const PIN_KEY = 'todo-app-pinned';
-const THEME_KEY = 'todo-app-theme';
+const THEME_PALETTE_KEY = 'todo-app-theme-palette';
+const THEME_MODE_KEY = 'todo-app-theme-mode';
+const PALETTES = ['indigo', 'morandi', 'dopamine'];
 let tasks = [];
 let currentFilter = 'all';
 let searchQuery = '';
@@ -44,6 +46,7 @@ const pinOverlay = $('#pinOverlay');
 const btnPin = $('#btnPin');
 const btnMinimize = $('#btnMinimize');
 const btnClose = $('#btnClose');
+const btnPalette = $('#btnPalette');
 const btnTheme = $('#btnTheme');
 
 let selectedPriority = 'important';
@@ -54,7 +57,8 @@ let searchTimer = null;
 // ═══════════════════════════════════════════
 function init() {
   loadTasks();
-  initTheme();
+  initThemePalette();
+  initThemeMode();
   initPin();
   initOpacity();
   bindTitleBar();
@@ -370,7 +374,8 @@ function bindTitleBar() {
   btnMinimize?.addEventListener('click', () => window.electronAPI?.minimizeWindow());
   btnClose?.addEventListener('click', () => window.electronAPI?.closeWindow());
   btnPin?.addEventListener('click', () => togglePin());
-  btnTheme?.addEventListener('click', () => toggleTheme());
+  btnPalette?.addEventListener('click', () => cyclePalette());
+  btnTheme?.addEventListener('click', () => toggleThemeMode());
   opacitySlider?.addEventListener('input', () => {
     applyOpacity(opacitySlider.value);
     localStorage.setItem(OPACITY_KEY, opacitySlider.value);
@@ -394,37 +399,71 @@ function initOpacity() {
 }
 
 // ═══════════════════════════════════════════
-// Theme
+// Theme — 配色方案 + 深浅模式
 // ═══════════════════════════════════════════
-function initTheme() {
-  const saved = localStorage.getItem(THEME_KEY);
-  if (saved) {
-    applyTheme(saved);
-  } else {
-    // 默认跟随系统主题
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(prefersDark ? 'dark' : 'light');
+function initThemePalette() {
+  // 兼容旧版 THEME_KEY
+  const old = localStorage.getItem('todo-app-theme');
+  if (old === 'dark' || old === 'light') {
+    localStorage.removeItem('todo-app-theme');
+    if (old === 'dark') localStorage.setItem(THEME_MODE_KEY, 'dark');
   }
-  // 监听系统主题变化
+  const saved = localStorage.getItem(THEME_PALETTE_KEY) || 'indigo';
+  applyPalette(saved);
+}
+
+function initThemeMode() {
+  const saved = localStorage.getItem(THEME_MODE_KEY);
+  if (saved) {
+    applyMode(saved);
+  } else {
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyMode(prefersDark ? 'dark' : 'light');
+  }
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-    if (!localStorage.getItem(THEME_KEY)) {
-      applyTheme(e.matches ? 'dark' : 'light');
+    if (!localStorage.getItem(THEME_MODE_KEY)) {
+      applyMode(e.matches ? 'dark' : 'light');
     }
   });
 }
 
-function toggleTheme() {
-  const current = document.documentElement.getAttribute('data-theme') || 'light';
-  const next = current === 'dark' ? 'light' : 'dark';
-  applyTheme(next);
-  localStorage.setItem(THEME_KEY, next);
+function cyclePalette() {
+  const current = document.documentElement.getAttribute('data-theme') || 'indigo';
+  const idx = PALETTES.indexOf(current);
+  const next = PALETTES[(idx + 1) % PALETTES.length];
+  applyPalette(next);
+  localStorage.setItem(THEME_PALETTE_KEY, next);
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  if (btnTheme) {
-    btnTheme.textContent = theme === 'dark' ? '☀️' : '🌓';
+function toggleThemeMode() {
+  const current = document.documentElement.getAttribute('data-theme-mode') || 'light';
+  const next = current === 'dark' ? 'light' : 'dark';
+  applyMode(next);
+  localStorage.setItem(THEME_MODE_KEY, next);
+}
+
+function applyPalette(palette) {
+  document.documentElement.setAttribute('data-theme', palette);
+  updateThemeButtonIcons();
+}
+
+function applyMode(mode) {
+  if (mode === 'dark') {
+    document.documentElement.setAttribute('data-theme-mode', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme-mode');
   }
+  updateThemeButtonIcons();
+}
+
+function updateThemeButtonIcons() {
+  if (!btnTheme || !btnPalette) return;
+  const palette = document.documentElement.getAttribute('data-theme') || 'indigo';
+  const isDark = document.documentElement.hasAttribute('data-theme-mode');
+  btnTheme.textContent = isDark ? '☀️' : '🌓';
+  const icons = { indigo: '🎨', morandi: '🖌️', dopamine: '💖' };
+  btnPalette.textContent = icons[palette] || '🎨';
+  btnPalette.title = `配色：${palette}`;
 }
 
 function togglePin() {

@@ -3,46 +3,11 @@
    靛蓝紫调 · 层叠阴影 · 温润表面 · 毛玻璃
    ============================================ */
 
+/* ═══════════════════════════════════════════
+   共享变量 (不随主题变化)
+   ═══════════════════════════════════════════ */
 :root {
   --bg-alpha: 1;
-  /* 主色调 — 柔和靛蓝 */
-  --accent-50:  #EEF2FF;
-  --accent-100: #E0E6FF;
-  --accent-200: #C7CFFF;
-  --accent-300: #A5AEFD;
-  --accent-400: #7C83F5;
-  --accent-500: #5C5FEB;
-  --accent-600: #494BD4;
-  --accent-700: #3B3DB8;
-  /* 表面色 — 冷调石板灰，与靛蓝同频 */
-  --white:    #FFFFFF;
-  --gray-50:  #F7F8FA;
-  --gray-100: #F0F1F5;
-  --gray-200: #E3E5EC;
-  --gray-300: #CDD1DB;
-  --gray-400: #9298A5;
-  --gray-500: #697080;
-  --gray-600: #4B5162;
-  --gray-700: #2D3242;
-  --gray-800: #1B1E2A;
-  /* 半透明背景 */
-  --bg-white:   rgba(255,255,255, var(--bg-alpha));
-  --bg-gray-50: rgba(247,248,250, var(--bg-alpha));
-  --bg-gray-100: rgba(240,241,245, var(--bg-alpha));
-  --bg-accent-50: rgba(238,242,255, var(--bg-alpha));
-  --bg-accent-100: rgba(224,230,255, var(--bg-alpha));
-  /* 标题栏 */
-  --titlebar-bg: rgba(255,255,255, calc(var(--bg-alpha) * 0.88));
-  --titlebar-border: rgba(0,0,0,0.06);
-  /* 功能色 */
-  --red-400:   #F87171;
-  --red-500:   #EF4444;
-  --green-400: #34D399;
-  --green-500: #10B981;
-  --amber-500: #F59E0B;
-  --pri-urgent:    #EF4444;
-  --pri-important: #F59E0B;
-  --pri-normal:    #5C5FEB;
   /* 圆角 */
   --radius-xl: 18px;
   --radius-lg: 14px;
@@ -50,12 +15,11 @@
   --radius-sm: 8px;
   --radius-xs: 6px;
   --radius-full: 999px;
-  /* 阴影 — 层叠有色 */
+  /* 阴影 */
   --shadow-xs: 0 1px 2px rgba(0,0,0,0.03);
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
   --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
   --shadow-lg: 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
-  --shadow-glow: 0 0 0 3px rgba(92,95,235,0.15);
   /* 动效 */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -64,25 +28,152 @@
   --titlebar-h: 40px;
 }
 
-/* ── 深色主题变量 ─────────────────────────── */
-[data-theme="dark"] {
-  --bg-white:   rgba(22,24,32, var(--bg-alpha));
-  --bg-gray-50: rgba(28,30,40, var(--bg-alpha));
-  --bg-gray-100: rgba(35,37,50, var(--bg-alpha));
-  --bg-accent-50: rgba(28,30,55, var(--bg-alpha));
-  --bg-accent-100: rgba(34,36,70, var(--bg-alpha));
+/* ═══════════════════════════════════════════
+   配色 Ⅰ · Indigo 靛蓝 — 冷调专业 (默认)
+   颜色变量直接定义在 :root，作为 fallback
+   ═══════════════════════════════════════════ */
+:root {
+  --accent-50:  #EEF2FF;  --accent-100: #E0E6FF;
+  --accent-200: #C7CFFF;  --accent-300: #A5AEFD;
+  --accent-400: #7C83F5;  --accent-500: #5C5FEB;
+  --accent-600: #494BD4;  --accent-700: #3B3DB8;
+  --white:    #FFFFFF;
+  --gray-50:  #F7F8FA;    --gray-100: #F0F1F5;
+  --gray-200: #E3E5EC;    --gray-300: #CDD1DB;
+  --gray-400: #9298A5;    --gray-500: #697080;
+  --gray-600: #4B5162;    --gray-700: #2D3242;
+  --gray-800: #1B1E2A;
+  --bg-white:     rgba(255,255,255, var(--bg-alpha));
+  --bg-gray-50:   rgba(247,248,250, var(--bg-alpha));
+  --bg-gray-100:  rgba(240,241,245, var(--bg-alpha));
+  --bg-accent-50:  rgba(238,242,255, var(--bg-alpha));
+  --bg-accent-100: rgba(224,230,255, var(--bg-alpha));
+  --titlebar-bg:     rgba(255,255,255, calc(var(--bg-alpha) * 0.88));
+  --titlebar-border: rgba(0,0,0,0.06);
+  --red-400: #F87171;  --red-500: #EF4444;
+  --green-400: #34D399; --green-500: #10B981;
+  --amber-500: #F59E0B;
+  --pri-urgent: #EF4444; --pri-important: #F59E0B;
+  --pri-normal: #5C5FEB;
+  --shadow-glow: 0 0 0 3px rgba(92,95,235,0.15);
+}
+[data-theme="indigo"][data-theme-mode="dark"] {
+  --accent-50: #1E2045;  --accent-100: #262860;
+  --accent-200: #3538A0; --accent-300: #4B4EC7;
+  --accent-400: #6B6EE0; --accent-500: #8487EC;
+  --accent-600: #A5A7F2; --accent-700: #C7C8F8;
   --white:    #161820;
-  --gray-50:  #1C1E28;
-  --gray-100: #232532;
-  --gray-200: #2F3142;
-  --gray-300: #41445A;
-  --gray-400: #6C6F85;
-  --gray-500: #9598AE;
-  --gray-600: #C5C7D6;
-  --gray-700: #E0E2EB;
+  --gray-50:  #1C1E28;   --gray-100: #232532;
+  --gray-200: #2F3142;   --gray-300: #41445A;
+  --gray-400: #6C6F85;   --gray-500: #9598AE;
+  --gray-600: #C5C7D6;   --gray-700: #E0E2EB;
   --gray-800: #F0F1F6;
-  --titlebar-bg: rgba(22,24,32, calc(var(--bg-alpha) * 0.92));
+  --bg-white:     rgba(22,24,32, var(--bg-alpha));
+  --bg-gray-50:   rgba(28,30,40, var(--bg-alpha));
+  --bg-gray-100:  rgba(35,37,50, var(--bg-alpha));
+  --bg-accent-50:  rgba(28,30,55, var(--bg-alpha));
+  --bg-accent-100: rgba(34,36,70, var(--bg-alpha));
+  --titlebar-bg:     rgba(22,24,32, calc(var(--bg-alpha) * 0.92));
   --titlebar-border: rgba(255,255,255,0.06);
+  --shadow-glow: 0 0 0 3px rgba(132,135,236,0.18);
+}
+
+/* ═══════════════════════════════════════════
+   配色 Ⅱ · Morandi 莫兰迪 — 低饱和暖灰
+   ═══════════════════════════════════════════ */
+[data-theme="morandi"] {
+  --accent-50:  #F6F2ED;  --accent-100: #EFE8DE;
+  --accent-200: #DED1BF;  --accent-300: #C4B197;
+  --accent-400: #B8956A;  --accent-500: #A0784B;
+  --accent-600: #85613A;  --accent-700: #6B4D2E;
+  --white:    #FDFCFA;
+  --gray-50:  #F7F4F1;    --gray-100: #EDE9E5;
+  --gray-200: #D8D2CB;    --gray-300: #BEB7AF;
+  --gray-400: #9B948C;    --gray-500: #787169;
+  --gray-600: #5A5450;    --gray-700: #4A4440;
+  --gray-800: #2E2A27;
+  --bg-white:     rgba(253,252,250, var(--bg-alpha));
+  --bg-gray-50:   rgba(247,244,241, var(--bg-alpha));
+  --bg-gray-100:  rgba(237,233,229, var(--bg-alpha));
+  --bg-accent-50:  rgba(246,242,237, var(--bg-alpha));
+  --bg-accent-100: rgba(239,232,222, var(--bg-alpha));
+  --titlebar-bg:     rgba(253,252,250, calc(var(--bg-alpha) * 0.88));
+  --titlebar-border: rgba(0,0,0,0.05);
+  --red-400: #D98B8B;  --red-500: #C46B6B;
+  --green-400: #8BB89B; --green-500: #6B9E7A;
+  --amber-500: #C49B5E;
+  --pri-urgent: #C46B6B; --pri-important: #C49B5E;
+  --pri-normal: #A0784B;
+  --shadow-glow: 0 0 0 3px rgba(160,120,75,0.15);
+}
+[data-theme="morandi"][data-theme-mode="dark"] {
+  --accent-50: #3A3028;  --accent-100: #4A3E32;
+  --accent-200: #6B5945; --accent-300: #8B7358;
+  --accent-400: #A88A6E; --accent-500: #C4A882;
+  --accent-600: #D9C5A8; --accent-700: #E8D9C4;
+  --white:    #1E1B18;
+  --gray-50:  #292624;    --gray-100: #33302D;
+  --gray-200: #47423D;    --gray-300: #5F5952;
+  --gray-400: #827A71;    --gray-500: #A59D94;
+  --gray-600: #C8C2BB;    --gray-700: #E0DBD5;
+  --gray-800: #F0ECE7;
+  --bg-white:     rgba(30,27,24, var(--bg-alpha));
+  --bg-gray-50:   rgba(41,38,36, var(--bg-alpha));
+  --bg-gray-100:  rgba(51,48,45, var(--bg-alpha));
+  --bg-accent-50:  rgba(58,48,40, var(--bg-alpha));
+  --bg-accent-100: rgba(74,62,50, var(--bg-alpha));
+  --titlebar-bg:     rgba(30,27,24, calc(var(--bg-alpha) * 0.92));
+  --titlebar-border: rgba(255,255,255,0.05);
+  --shadow-glow: 0 0 0 3px rgba(196,168,130,0.18);
+}
+
+/* ═══════════════════════════════════════════
+   配色 Ⅲ · Dopamine 多巴胺 — 高饱和活力
+   ═══════════════════════════════════════════ */
+[data-theme="dopamine"] {
+  --accent-50:  #FFF0F0;  --accent-100: #FFE0E0;
+  --accent-200: #FFB8B8;  --accent-300: #FF8E8E;
+  --accent-400: #FF6B6B;  --accent-500: #F04F4F;
+  --accent-600: #D43838;  --accent-700: #B02828;
+  --white:    #FFFFFF;
+  --gray-50:  #F5F4F8;    --gray-100: #EBE9F2;
+  --gray-200: #D8D4E6;    --gray-300: #BDB7D0;
+  --gray-400: #A9A2B8;    --gray-500: #7A748C;
+  --gray-600: #4E4A5C;    --gray-700: #2A2732;
+  --gray-800: #1E1E24;
+  --bg-white:     rgba(255,255,255, var(--bg-alpha));
+  --bg-gray-50:   rgba(245,244,248, var(--bg-alpha));
+  --bg-gray-100:  rgba(235,233,242, var(--bg-alpha));
+  --bg-accent-50:  rgba(255,240,240, var(--bg-alpha));
+  --bg-accent-100: rgba(255,224,224, var(--bg-alpha));
+  --titlebar-bg:     rgba(255,255,255, calc(var(--bg-alpha) * 0.88));
+  --titlebar-border: rgba(0,0,0,0.06);
+  --red-400: #FF7B7B;  --red-500: #F04F4F;
+  --green-400: #5CE0A8; --green-500: #2DD4A0;
+  --amber-500: #FFB84D;
+  --pri-urgent: #F04F4F; --pri-important: #FFB84D;
+  --pri-normal: #FF6B6B;
+  --shadow-glow: 0 0 0 3px rgba(240,79,79,0.18);
+}
+[data-theme="dopamine"][data-theme-mode="dark"] {
+  --accent-50: #3D1820;  --accent-100: #4E1E28;
+  --accent-200: #7A2A36; --accent-300: #A23A48;
+  --accent-400: #D45562; --accent-500: #FF8E8E;
+  --accent-600: #FFABAB; --accent-700: #FFC8C8;
+  --white:    #1A1926;
+  --gray-50:  #201F30;    --gray-100: #28273C;
+  --gray-200: #383650;    --gray-300: #4E4B6A;
+  --gray-400: #747092;    --gray-500: #9C98B5;
+  --gray-600: #C2BFD5;    --gray-700: #DDDBEB;
+  --gray-800: #EEECF2;
+  --bg-white:     rgba(26,25,38, var(--bg-alpha));
+  --bg-gray-50:   rgba(32,31,48, var(--bg-alpha));
+  --bg-gray-100:  rgba(40,39,60, var(--bg-alpha));
+  --bg-accent-50:  rgba(61,24,32, var(--bg-alpha));
+  --bg-accent-100: rgba(78,30,40, var(--bg-alpha));
+  --titlebar-bg:     rgba(26,25,38, calc(var(--bg-alpha) * 0.92));
+  --titlebar-border: rgba(255,255,255,0.06);
+  --shadow-glow: 0 0 0 3px rgba(255,142,142,0.2);
 }
 
 /* ── 全局颜色过渡 (主题切换) ──────────────── */
@@ -171,9 +262,13 @@ body.pinned .opacity-icon { color: var(--accent-500); }
 }
 .win-btn:hover { background: var(--bg-gray-100); color: var(--gray-600); }
 .win-btn-close:hover { background: #FEE2E2; color: #EF4444; }
-.win-btn-pin.active { background: var(--bg-accent-100); color: var(--accent-600); }
+.win-btn-pin { color: var(--accent-400); transition: all var(--duration) var(--ease); opacity: 0.7; }
+.win-btn-pin:hover { background: var(--bg-accent-50); color: var(--accent-500); opacity: 1; }
+.win-btn-pin.active { background: var(--bg-accent-100); color: var(--accent-600); opacity: 1; box-shadow: inset 0 0 0 1px var(--accent-300); }
 .win-btn-pin.active:hover { background: var(--bg-accent-50); color: var(--accent-700); }
 .win-btn-theme:hover { background: var(--bg-gray-100); color: var(--gray-700); }
+.win-btn-palette { color: var(--accent-400); opacity: 0.7; transition: all var(--duration) var(--ease); }
+.win-btn-palette:hover { background: var(--bg-accent-50); color: var(--accent-500); opacity: 1; }
 
 /* ── 遮罩 ──────────────────────────────────── */
 .pin-overlay {
@@ -586,10 +681,11 @@ body.pinned .task-title-display:hover { background: transparent; }
 body.pinned .title-bar-drag { -webkit-app-region: no-drag; }
 body.pinned .task-item:hover { background: transparent; }
 body.pinned .title-bar-text::after {
-  content: ' · 已固定'; font-size: 11px; font-weight: 500;
+  content: ' · 已固定'; font-size: 11px; font-weight: 600;
   color: var(--accent-500); margin-left: 4px;
   letter-spacing: 0.3px;
-  opacity: 0.85;
+  background: var(--bg-accent-50);
+  padding: 1px 7px; border-radius: var(--radius-full);
 }
 
 /* ═══════════════════════════════════════════
