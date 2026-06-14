@@ -44,6 +44,7 @@ const pinOverlay = $('#pinOverlay');
 const btnPin = $('#btnPin');
 const btnMinimize = $('#btnMinimize');
 const btnClose = $('#btnClose');
+const btnTheme = $('#btnTheme');
 
 let selectedPriority = 'important';
 let searchTimer = null;
