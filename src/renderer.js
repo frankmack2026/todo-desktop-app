@@ -255,8 +255,10 @@ function renderTaskItem(task) {
   const hasNotes = task.notes ? ' has-notes' : '';
   const hasDate = task.dueDate ? ' has-date' : '';
 
+  const hasNotesContent = task.notes ? ' has-notes-content' : '';
+
   return `
-    <div class="task-item ${priCls} ${task.completed ? 'completed' : ''}" data-id="${task.id}">
+    <div class="task-item ${priCls} ${task.completed ? 'completed' : ''}${hasNotesContent}" data-id="${task.id}">
       <label class="task-checkbox-wrap">
         <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} />
       </label>
