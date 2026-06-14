@@ -519,15 +519,17 @@ function applyBgAlpha(alpha) {
 // ============================================
 function bindEvents() {
   // Add task
-  addBtn.addEventListener('click', () => addTask(taskInput.value));
+  addBtn.addEventListener('click', () => { if (!pinned) addTask(taskInput.value); });
   taskInput.addEventListener('keydown', e => {
+    if (pinned) { e.preventDefault(); return; }
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       addTask(taskInput.value);
     }
   });
-  // Allow Shift+Enter in title for newline, Enter in notes for newline
+  // Allow Ctrl+Enter in notes to add
   notesInput.addEventListener('keydown', e => {
+    if (pinned) { e.preventDefault(); return; }
     if (e.key === 'Enter' && e.ctrlKey) {
       e.preventDefault();
       addTask(taskInput.value);
@@ -535,17 +537,18 @@ function bindEvents() {
   });
 
   // Clear date
-  clearDateBtn.addEventListener('click', () => { dueDateInput.value = ''; });
+  clearDateBtn.addEventListener('click', () => { if (!pinned) dueDateInput.value = ''; });
 
   // Priority
   priorityBtns.forEach(btn => {
     btn.addEventListener('click', () => {
+      if (pinned) return;
       selectedPriority = btn.dataset.priority;
       updatePriorityUI();
     });
   });
 
-  // Search
+  // Search (allow reading, just no editing suggested)
   searchInput.addEventListener('input', () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
@@ -555,6 +558,7 @@ function bindEvents() {
     }, 150);
   });
   clearSearchBtn.addEventListener('click', () => {
+    if (pinned) return;
     searchInput.value = '';
     searchQuery = '';
     clearSearchBtn.classList.remove('visible');
@@ -564,13 +568,15 @@ function bindEvents() {
 
   // Calendar toggle
   calendarToggle.addEventListener('click', () => {
+    if (pinned) return;
     const hidden = calendarWidget.classList.toggle('hidden');
     calendarToggle.textContent = hidden ? '📆 日历 ▸' : '📆 日历 ▾';
     if (!hidden) { initCalendar(); renderCalendar(); }
   });
-  calPrev.addEventListener('click', () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
-  calNext.addEventListener('click', () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
+  calPrev.addEventListener('click', () => { if (pinned) return; calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
+  calNext.addEventListener('click', () => { if (pinned) return; calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
   calendarGrid.addEventListener('click', e => {
+    if (pinned) return;
     const dayEl = e.target.closest('.cal-day');
     if (!dayEl) return;
     const ds = dayEl.dataset.date;
@@ -581,6 +587,7 @@ function bindEvents() {
 
   // Archive toggle
   archiveToggle.addEventListener('click', () => {
+    if (pinned) return;
     archiveOpen = !archiveOpen;
     render();
   });
