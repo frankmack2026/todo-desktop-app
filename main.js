@@ -1,19 +1,25 @@
 /* ============================================
    待办事项桌面应用 — Electron 主进程
+   现代简约设计 · 400×600 固定窗口 · 透明支持
    ============================================ */
 
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 
 let mainWindow = null;
 
 function createWindow() {
   mainWindow = new BrowserWindow({
-    width: 1000,
-    height: 680,
-    minWidth: 600,
-    minHeight: 450,
-    title: '📋 待办事项',
+    width: 400,
+    height: 600,
+    minWidth: 400,
+    maxWidth: 400,
+    minHeight: 600,
+    maxHeight: 600,
+    resizable: false,
+    frame: false,
+    transparent: true,
+    title: '我的待办事项',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -30,13 +36,33 @@ function createWindow() {
   });
 
   if (process.argv.includes('--dev')) {
-    mainWindow.webContents.openDevTools();
+    mainWindow.webContents.openDevTools({ mode: 'detach' });
   }
 
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
 }
+
+// ── IPC: 窗口控制 ──────────────────────────────
+
+ipcMain.handle('window:minimize', () => {
+  if (mainWindow) mainWindow.minimize();
+});
+
+ipcMain.handle('window:close', () => {
+  if (mainWindow) mainWindow.close();
+});
+
+ipcMain.handle('window:setOpacity', (_event, value) => {
+  if (mainWindow) mainWindow.setOpacity(value);
+});
+
+ipcMain.handle('window:getOpacity', () => {
+  return mainWindow ? mainWindow.getOpacity() : 1;
+});
+
+// ── App 生命周期 ──────────────────────────────
 
 app.whenReady().then(createWindow);
 
