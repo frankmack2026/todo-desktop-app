@@ -20,7 +20,8 @@
       "Bash(curl -s \"http://127.0.0.1:3000/\")",
       "Bash(curl -s -o /dev/null -w \"styles.css: %{http_code} %{size_download} bytes\\\\n\" \"http://127.0.0.1:3000/styles.css\")",
       "Bash(curl -s -o /dev/null -w \"renderer.js: %{http_code} %{size_download} bytes\\\\n\" \"http://127.0.0.1:3000/renderer.js\")",
-      "Bash(bash .claude/backup.sh \"App基础框架搭建完成\")"
+      "Bash(bash .claude/backup.sh \"App基础框架搭建完成\")",
+      "Bash(git worktree *)"
     ]
   }
 }
