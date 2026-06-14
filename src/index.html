@@ -29,30 +29,37 @@
 
     <!-- 添加任务区域 -->
     <div class="add-task-area">
-      <input
-        type="text"
-        id="taskInput"
-        class="task-input"
-        placeholder="添加新任务... 按回车确认"
-        maxlength="200"
-        autofocus
-      />
-      <button id="addBtn" class="btn btn-add">添加</button>
-    </div>
-
-    <!-- 任务选项：日期 + 优先级 -->
-    <div class="task-options">
-      <div class="option-group">
-        <label class="option-label">📅</label>
-        <input type="date" id="dueDateInput" class="date-input" title="截止日期（可选）" />
-        <button id="clearDateBtn" class="btn-option-clear" title="清除日期">✕</button>
-      </div>
-      <div class="option-group priority-group">
-        <label class="option-label">🏷</label>
-        <button class="priority-btn priority-urgent" data-priority="urgent" title="紧急">🔴 紧急</button>
-        <button class="priority-btn priority-important active" data-priority="important" title="重要">🟠 重要</button>
-        <button class="priority-btn priority-normal" data-priority="normal" title="普通">🔵 普通</button>
-        <button class="priority-btn priority-none" data-priority="none" title="无">⚪ 无</button>
+      <div class="add-task-main">
+        <input
+          type="text"
+          id="taskInput"
+          class="task-input"
+          placeholder="添加新任务..."
+          maxlength="200"
+          autofocus
+        />
+        <div class="add-task-options">
+          <div class="option-group">
+            <label class="option-label">📅</label>
+            <input type="date" id="dueDateInput" class="date-input" title="截止日期（可选）" />
+            <button id="clearDateBtn" class="btn-option-clear" title="清除日期">✕</button>
+          </div>
+          <div class="option-group priority-group">
+            <label class="option-label">🏷</label>
+            <button class="priority-btn priority-urgent" data-priority="urgent" title="紧急">🔴</button>
+            <button class="priority-btn priority-important active" data-priority="important" title="重要">🟠</button>
+            <button class="priority-btn priority-normal" data-priority="normal" title="普通">🔵</button>
+            <button class="priority-btn priority-none" data-priority="none" title="无">⚪</button>
+          </div>
+        </div>
+        <textarea
+          id="notesInput"
+          class="add-notes-input"
+          placeholder="备注（可选）..."
+          rows="2"
+          maxlength="500"
+        ></textarea>
+        <button id="addBtn" class="btn btn-add btn-add-full">添加任务</button>
       </div>
     </div>
 
