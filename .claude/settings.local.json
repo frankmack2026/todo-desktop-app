@@ -28,7 +28,8 @@
       "Bash(git log *)",
       "Bash(npx electron *)",
       "Bash(taskkill /f /im electron.exe)",
-      "WebSearch"
+      "WebSearch",
+      "WebFetch(domain:github.com)"
     ]
   }
 }
