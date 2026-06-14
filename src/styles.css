@@ -51,6 +51,37 @@
   --titlebar-h: 38px;
 }
 
+/* ── 深色主题变量 ─────────────────────────── */
+[data-theme="dark"] {
+  --bg-white:   rgba(30,30,35, var(--bg-alpha));
+  --bg-gray-50: rgba(40,40,46, var(--bg-alpha));
+  --bg-gray-100: rgba(50,50,58, var(--bg-alpha));
+  --bg-blue-50: rgba(30,40,60, var(--bg-alpha));
+  --bg-blue-100: rgba(35,50,75, var(--bg-alpha));
+  --white:    #1E1E23;
+  --gray-50:  #28282E;
+  --gray-100: #32323A;
+  --gray-200: #3F3F48;
+  --gray-300: #52525B;
+  --gray-400: #71717A;
+  --gray-500: #A1A1AA;
+  --gray-600: #D4D4D8;
+  --gray-700: #E4E4E7;
+  --gray-800: #F4F4F5;
+}
+
+/* ── 全局颜色过渡 (主题切换) ──────────────── */
+body, .app-container, .title-bar, .task-item, .add-bar,
+.filter-pill, .search-box, .bottom-bar, .add-options-panel,
+.task-notes-textarea, .date-input, .add-notes-input,
+.empty-state, .btn-task-action, .btn-clear-done, .win-btn,
+.add-trigger, .add-submit-btn, .add-options-btn, .search-clear,
+.priority-dot, .task-checkbox, .task-edit-input, .btn-option-clear {
+  transition: background-color 0.4s ease, color 0.4s ease,
+              border-color 0.4s ease, box-shadow 0.4s ease,
+              opacity 0.4s ease;
+}
+
 /* ── Reset ─────────────────────────────────── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { height: 100%; overflow: hidden; }
