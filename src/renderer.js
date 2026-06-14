@@ -54,7 +54,20 @@ function init() {
   initOpacity();
   bindTitleBar();
   bindEvents();
+  bindResizeWatch();
   render();
+}
+
+// ═══════════════════════════════════════════
+// 窗口大小响应 — 大窗口自动展开备注
+// ═══════════════════════════════════════════
+function bindResizeWatch() {
+  const check = () => {
+    const spacious = window.innerWidth >= 500 || window.innerHeight >= 650;
+    document.body.classList.toggle('spacious', spacious);
+  };
+  window.addEventListener('resize', check);
+  check();
 }
 
 // ═══════════════════════════════════════════
