@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+  <title>📋 待办事项</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 头部 -->
+    <header class="app-header">
+      <h1>📋 待办事项</h1>
+      <span class="header-subtitle">把事情一件一件搞定</span>
+    </header>
+
+    <!-- 添加任务区域 -->
+    <div class="add-task-area">
+      <input
+        type="text"
+        id="taskInput"
+        class="task-input"
+        placeholder="添加新任务... 按回车确认"
+        maxlength="200"
+        autofocus
+      />
+      <button id="addBtn" class="btn btn-add">添加</button>
+    </div>
+
+    <!-- 筛选 Tab -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">
+        全部 <span class="count" id="countAll">0</span>
+      </button>
+      <button class="filter-tab" data-filter="active">
+        进行中 <span class="count" id="countActive">0</span>
+      </button>
+      <button class="filter-tab" data-filter="completed">
+        已完成 <span class="count" id="countCompleted">0</span>
+      </button>
+    </div>
+
+    <!-- 任务列表 -->
+    <div class="task-list" id="taskList">
+      <!-- 动态渲染 -->
+    </div>
+
+    <!-- 空状态 -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">📝</div>
+      <p class="empty-text">还没有任务</p>
+      <p class="empty-hint">在上方输入框中添加你的第一个任务吧</p>
+    </div>
+
+    <!-- 底部状态栏 -->
+    <footer class="status-bar">
+      <span>共 <strong id="totalCount">0</strong> 项任务</span>
+      <span>·</span>
+      <span><strong id="remainingCount">0</strong> 项待完成</span>
+      <span class="status-bar-spacer"></span>
+      <button id="clearDoneBtn" class="btn btn-text">清除已完成</button>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
