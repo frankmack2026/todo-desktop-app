@@ -108,6 +108,12 @@ function addTask(title) {
   dueDateInput.value = '';
   selectedPriority = 'important';
   updatePriorityUI();
+  // 折叠更多选项
+  if (optionsOpen) {
+    optionsOpen = false;
+    addOptionsPanel.classList.add('hidden');
+    addOptionsBtn.classList.remove('active');
+  }
   render();
   taskInput.focus();
   // 新待办项从上方滑入
