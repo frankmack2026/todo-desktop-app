@@ -337,15 +337,11 @@ function togglePin() {
     document.body.classList.add('pinned');
     btnPin?.classList.add('active');
     window.electronAPI?.setAlwaysOnTop(true);
-    window.electronAPI?.setOpacity(1);
-    applyBgAlpha(opacitySlider ? parseInt(opacitySlider.value) / 100 : 1);
     lockInputs(true);
   } else {
     document.body.classList.remove('pinned');
     btnPin?.classList.remove('active');
     window.electronAPI?.setAlwaysOnTop(false);
-    document.documentElement.style.setProperty('--bg-alpha', '1');
-    applyOpacity(opacitySlider ? opacitySlider.value : '100');
     lockInputs(false);
   }
   localStorage.setItem(PIN_KEY, pinned.toString());
