@@ -1,38 +1,51 @@
 /* ============================================
-   待办事项 — HTTP 服务器 (实验区测试用)
+   待办事项桌面应用 — Electron 主进程
    ============================================ */
-const http = require('http');
-const fs = require('fs');
+
+const { app, BrowserWindow } = require('electron');
 const path = require('path');
-const { exec } = require('child_process');
 
-const PORT = 3001;
-const HOST = '127.0.0.1';
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'application/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.png': 'image/png',
-};
+let mainWindow = null;
 
-const server = http.createServer((req, res) => {
-  if (req.method !== 'GET') { res.writeHead(405); res.end(); return; }
-  let urlPath = req.url.split('?')[0];
-  if (urlPath === '/') urlPath = '/index.html';
-  const safePath = path.normalize(urlPath).replace(/^(\.\.(\/|\\|$))+/, '');
-  const filePath = path.join(__dirname, 'src', safePath);
-  const ext = path.extname(filePath);
-  fs.readFile(filePath, (err, data) => {
-    if (err) { res.writeHead(404); res.end('404'); return; }
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'text/plain' });
-    res.end(data);
+function createWindow() {
+  mainWindow = new BrowserWindow({
+    width: 1000,
+    height: 680,
+    minWidth: 600,
+    minHeight: 450,
+    title: '📋 待办事项',
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+    autoHideMenuBar: true,
+    show: false,
   });
+
+  mainWindow.loadFile(path.join(__dirname, 'src', 'index.html'));
+
+  mainWindow.once('ready-to-show', () => {
+    mainWindow.show();
+  });
+
+  if (process.argv.includes('--dev')) {
+    mainWindow.webContents.openDevTools();
+  }
+
+  mainWindow.on('closed', () => {
+    mainWindow = null;
+  });
+}
+
+app.whenReady().then(createWindow);
+
+app.on('window-all-closed', () => {
+  app.quit();
 });
 
-server.listen(PORT, HOST, () => {
-  const url = `http://${HOST}:${PORT}`;
-  console.log(`📋 待办事项实验区: ${url}`);
-  const cmd = process.platform === 'win32' ? `start "" "${url}"` : `open "${url}"`;
-  exec(cmd, () => {});
+app.on('activate', () => {
+  if (BrowserWindow.getAllWindows().length === 0) {
+    createWindow();
+  }
 });
