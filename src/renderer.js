@@ -610,11 +610,11 @@ function bindEvents() {
 
   // Filter tabs
   filterTabs.forEach(tab => {
-    tab.addEventListener('click', () => setFilter(tab.dataset.filter));
+    tab.addEventListener('click', () => { if (!pinned) setFilter(tab.dataset.filter); });
   });
 
   // Clear completed
-  clearDoneBtn.addEventListener('click', clearCompleted);
+  clearDoneBtn.addEventListener('click', () => { if (!pinned) clearCompleted(); });
 }
 
 function getTaskIdFromEvent(e) {
