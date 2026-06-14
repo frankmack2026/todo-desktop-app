@@ -88,6 +88,7 @@ function saveTasks() {
 // Task CRUD
 // ============================================
 function addTask(title) {
+  if (pinned) return;
   const t = title.trim();
   if (!t) return;
   tasks.unshift({
