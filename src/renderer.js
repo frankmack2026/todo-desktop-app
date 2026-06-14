@@ -131,6 +131,7 @@ function deleteTask(id) {
 }
 
 function clearCompleted() {
+  if (pinned) return;
   tasks = tasks.filter(t => !t.completed);
   saveTasks();
   render();
