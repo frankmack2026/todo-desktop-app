@@ -430,7 +430,19 @@ function renderCalendar() {
 function bindEvents() {
   // Add task
   addBtn.addEventListener('click', () => addTask(taskInput.value));
-  taskInput.addEventListener('keydown', e => { if (e.key === 'Enter') addTask(taskInput.value); });
+  taskInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      addTask(taskInput.value);
+    }
+  });
+  // Allow Shift+Enter in title for newline, Enter in notes for newline
+  notesInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.ctrlKey) {
+      e.preventDefault();
+      addTask(taskInput.value);
+    }
+  });
 
   // Clear date
   clearDateBtn.addEventListener('click', () => { dueDateInput.value = ''; });
