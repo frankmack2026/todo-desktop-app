@@ -16,4 +16,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // 透明度控制
   setOpacity: (value) => ipcRenderer.invoke('window:setOpacity', value),
   getOpacity: () => ipcRenderer.invoke('window:getOpacity'),
+
+  // 固定窗口
+  setAlwaysOnTop: (flag) => ipcRenderer.invoke('window:setAlwaysOnTop', flag),
+  isAlwaysOnTop: () => ipcRenderer.invoke('window:isAlwaysOnTop'),
 });
