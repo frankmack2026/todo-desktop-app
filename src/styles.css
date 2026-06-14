@@ -36,6 +36,22 @@
   --green-500: #22C55E;
   --green-600: #16A34A;
 
+  --priority-urgent: #EF4444;
+  --priority-urgent-bg: #FEF2F2;
+  --priority-urgent-border: #FECACA;
+  --priority-important: #F59E0B;
+  --priority-important-bg: #FFFBEB;
+  --priority-important-border: #FDE68A;
+  --priority-normal: #3B82F6;
+  --priority-normal-bg: #EFF6FF;
+  --priority-normal-border: #BFDBFE;
+  --priority-none: #9CA3AF;
+
+  --date-overdue: #EF4444;
+  --date-today: #F59E0B;
+  --date-soon: #3B82F6;
+  --date-normal: #6B7280;
+
   --radius: 12px;
   --radius-sm: 8px;
   --radius-xs: 6px;
@@ -485,4 +501,326 @@ body {
 
 .status-bar-spacer {
   flex: 1;
+}
+
+/* ========================================
+   Task Options Row (Date + Priority)
+   ======================================== */
+.task-options {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.option-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.option-label {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.date-input {
+  padding: 8px 12px;
+  font-size: 13px;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--gray-700);
+  outline: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: inherit;
+  width: 140px;
+}
+
+.date-input:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.btn-option-clear {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gray-400);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  visibility: hidden;
+}
+
+.date-input:valid ~ .btn-option-clear {
+  visibility: visible;
+}
+
+.btn-option-clear:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--red-500);
+}
+
+/* Priority Buttons */
+.priority-group {
+  gap: 4px;
+}
+
+.priority-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 2px solid var(--gray-200);
+  border-radius: 20px;
+  background: var(--white);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+  color: var(--gray-500);
+}
+
+.priority-btn:hover {
+  border-color: var(--gray-300);
+}
+
+.priority-btn.active {
+  transform: scale(1.05);
+}
+
+.priority-btn.priority-urgent.active {
+  border-color: var(--priority-urgent);
+  background: var(--priority-urgent-bg);
+  color: var(--priority-urgent);
+}
+
+.priority-btn.priority-important.active {
+  border-color: var(--priority-important);
+  background: var(--priority-important-bg);
+  color: var(--priority-important);
+}
+
+.priority-btn.priority-normal.active {
+  border-color: var(--priority-normal);
+  background: var(--priority-normal-bg);
+  color: var(--priority-normal);
+}
+
+.priority-btn.priority-none.active {
+  border-color: var(--gray-300);
+  background: var(--gray-100);
+  color: var(--gray-500);
+}
+
+/* ========================================
+   Task Item — Priority Left Border
+   ======================================== */
+.task-item.priority-urgent::before {
+  background: var(--priority-urgent);
+  opacity: 1;
+  width: 4px;
+}
+
+.task-item.priority-important::before {
+  background: var(--priority-important);
+  opacity: 1;
+  width: 4px;
+}
+
+.task-item.priority-normal::before {
+  background: var(--priority-normal);
+  opacity: 1;
+  width: 4px;
+}
+
+.task-item.priority-none::before {
+  opacity: 0;
+}
+
+/* ========================================
+   Task Date Badge
+   ======================================== */
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.task-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.task-date-badge.overdue {
+  background: #FEF2F2;
+  color: var(--date-overdue);
+}
+
+.task-date-badge.today {
+  background: #FFFBEB;
+  color: var(--date-today);
+}
+
+.task-date-badge.soon {
+  background: #EFF6FF;
+  color: var(--date-soon);
+}
+
+.task-date-badge.normal {
+  background: var(--gray-100);
+  color: var(--date-normal);
+}
+
+.task-priority-tag {
+  font-size: 12px;
+}
+
+/* ========================================
+   Calendar Widget
+   ======================================== */
+.calendar-toggle-row {
+  margin-bottom: 10px;
+}
+
+.btn-calendar-toggle {
+  background: transparent;
+  border: none;
+  color: var(--gray-400);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color var(--transition);
+}
+
+.btn-calendar-toggle:hover {
+  color: var(--blue-500);
+}
+
+.calendar-widget {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  animation: slideIn 0.2s ease;
+}
+
+.calendar-widget.hidden {
+  display: none;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.cal-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gray-700);
+}
+
+.cal-nav {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gray-100);
+  color: var(--gray-500);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.cal-nav:hover {
+  background: var(--blue-100);
+  color: var(--blue-600);
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.cal-day-header {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gray-400);
+  padding: 6px 0;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-700);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.cal-day:hover {
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.cal-day.other-month {
+  color: var(--gray-300);
+}
+
+.cal-day.today {
+  background: var(--blue-500);
+  color: #fff;
+  font-weight: 700;
+}
+
+.cal-day.today:hover {
+  background: var(--blue-600);
+}
+
+.cal-day.has-tasks::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue-400);
+}
+
+.cal-day.today.has-tasks::after {
+  background: #fff;
+}
+
+.cal-day.selected {
+  background: var(--blue-100);
+  color: var(--blue-700);
+  font-weight: 700;
 }
