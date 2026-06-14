@@ -690,6 +690,7 @@ function handleTaskBlur(e) {
 }
 
 function handleTaskFocusOut(e) {
+  if (pinned) return;
   if (e.target.classList.contains('task-notes-textarea')) {
     const id = getTaskIdFromEvent(e);
     if (id) saveNotes(id, e.target.value);
