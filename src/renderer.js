@@ -54,6 +54,7 @@ let searchTimer = null;
 // ═══════════════════════════════════════════
 function init() {
   loadTasks();
+  initTheme();
   initPin();
   initOpacity();
   bindTitleBar();
