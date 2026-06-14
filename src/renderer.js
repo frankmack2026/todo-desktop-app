@@ -43,6 +43,7 @@ const archiveCount = $('#archiveCount');
 const archiveActions = $('#archiveActions');
 const archiveArrow = $('.archive-arrow');
 const clearDoneBtn = $('#clearDoneBtn');
+const notesInput = $('#notesInput');
 
 let selectedPriority = 'important';
 let searchTimer = null;
