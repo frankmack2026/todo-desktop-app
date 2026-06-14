@@ -497,15 +497,44 @@ body.pinned .title-bar-text::after {
 /* ═══════════════════════════════════════════
    动画
    ═══════════════════════════════════════════ */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: translateY(0); }
+
+/* 新待办项 — 从上方滑入 */
+@keyframes slideInFromTop {
+  from { opacity: 0; transform: translateY(-16px); max-height: 0; }
+  to   { opacity: 1; transform: translateY(0); max-height: 80px; }
 }
+.task-item.entering { animation: slideInFromTop 0.3s var(--ease); }
+
+/* 删除待办项 — 向右侧滑出 */
 @keyframes slideOut {
-  from { opacity: 1; transform: translateX(0); }
-  to   { opacity: 0; transform: translateX(20px); }
+  from { opacity: 1; transform: translateX(0); max-height: 80px; }
+  to   { opacity: 0; transform: translateX(40px); max-height: 0; }
 }
+.task-item.removing {
+  animation: slideOut 0.25s var(--ease) forwards;
+  pointer-events: none; overflow: hidden;
+}
+
+/* 标记完成 — 删除线从左向右绘出 */
+@keyframes strikethrough {
+  from { background-size: 0% 2px; }
+  to   { background-size: 100% 2px; }
+}
+.task-item.strikethrough-enter .task-title-display {
+  background: linear-gradient(to right, var(--gray-400), var(--gray-400)) no-repeat;
+  background-position: 0 55%;
+  background-size: 0% 2px;
+  animation: strikethrough 0.35s var(--ease) forwards;
+}
+
+/* 选项面板展开 */
 @keyframes slideDown {
   from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 淡入 (备注区域等) */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
   to   { opacity: 1; transform: translateY(0); }
 }
