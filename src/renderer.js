@@ -510,11 +510,11 @@ function togglePin() {
 }
 
 function lockInputs(locked) {
-  // 标题栏输入
+  // 标题栏输入 (保留标题栏按钮可用)
   if (taskInput) taskInput.readOnly = locked;
   if (notesInput) notesInput.readOnly = locked;
   if (dueDateInput) dueDateInput.disabled = locked;
-  if (searchInput) searchInput.readOnly = locked;
+  // 搜索保留可输入 (仅过滤视图，不修改数据)
   // 所有动态渲染的任务内元素
   document.querySelectorAll('.task-edit-input, .task-notes-textarea, .task-date-hidden-input')
     .forEach(el => { el.readOnly = locked; el.disabled = locked; });
@@ -522,6 +522,11 @@ function lockInputs(locked) {
     .forEach(el => { el.disabled = locked; });
   document.querySelectorAll('.btn-task-action, .btn-add-icon, .btn-option-clear, .btn-search-clear, .btn-calendar-toggle, .btn-clear-done, .cal-nav, .archive-toggle, .filter-tab, .priority-dot')
     .forEach(el => { if (locked) el.setAttribute('disabled', ''); else el.removeAttribute('disabled'); });
+
+  // 显示/隐藏遮罩
+  if (pinOverlay) {
+    pinOverlay.style.display = locked ? 'block' : 'none';
+  }
 }
 
 function applyOpacity(sliderValue) {
